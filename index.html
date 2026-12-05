@@ -286,7 +286,7 @@
       line-height: 1.7;
     }
 
-    /* Split Editorial Intro with Animated Second Bathkit Logo Showcase */
+    /* Split Editorial Intro with Scroll-Triggered Second Bathkit Logo Showcase */
     .hero {
       padding: 68px 0;
       background: radial-gradient(circle at 85% 20%, rgba(29, 95, 214, 0.14), transparent 48%), var(--surface);
@@ -309,7 +309,7 @@
       box-shadow: var(--shadow);
     }
 
-    /* Wave + Ripple + Slide Pre-load / Entrance Animation on Second Bathkit Logo */
+    /* Wave + Ripple + Slide Animation Triggered When Scrolled Into View */
     .hero-logo-stage {
       position: relative;
       overflow: hidden;
@@ -325,7 +325,20 @@
       cursor: pointer;
     }
 
-    .hero-logo-stage::before {
+    .bathkit-hero-logo-big {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 390px;
+      max-height: 145px;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      opacity: 0;
+      transform: translateX(-54px) translateY(6px) scale(0.94);
+    }
+
+    .hero-logo-stage.is-animated::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -343,7 +356,7 @@
       z-index: 2;
     }
 
-    .hero-logo-stage::after {
+    .hero-logo-stage.is-animated::after {
       content: "";
       position: absolute;
       left: 50%;
@@ -360,35 +373,7 @@
       z-index: 3;
     }
 
-    .bathkit-hero-logo-big {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 390px;
-      max-height: 145px;
-      height: auto;
-      object-fit: contain;
-      display: block;
-      opacity: 0;
-      transform: translateX(-48px) scale(0.95);
-      animation: bathkitLogoSlideWave 1.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
-    }
-
-    .hero-logo-stage.replay-anim::before {
-      animation: none;
-      void: attr(data-reset);
-      animation: logoWaveSweep 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .hero-logo-stage.replay-anim::after {
-      animation: none;
-      void: attr(data-reset);
-      animation: logoRipplePulse 1.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
-    }
-
-    .hero-logo-stage.replay-anim .bathkit-hero-logo-big {
-      animation: none;
-      void: attr(data-reset);
+    .hero-logo-stage.is-animated .bathkit-hero-logo-big {
       animation: bathkitLogoSlideWave 1.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
     }
 
@@ -890,21 +875,6 @@
     }
 
     /* Reviews */
-    .review-meta-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 26px;
-      padding: 16px 20px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      font-size: 0.88rem;
-      color: var(--ink);
-    }
-
     .stars {
       color: var(--bronze);
       font-size: 1rem;
@@ -1108,8 +1078,8 @@
       <div class="top-banner-overlay">
         <div class="container top-banner-content">
           <div class="badge-row">
-            <span class="rating-pill google-rating-badge" aria-label="4.9 out of 5 stars based on 213 Google reviews">
-              &#9733; 4.9 / 5 Rating (213 Reviews)
+            <span class="rating-pill google-rating-badge" aria-label="4.9 out of 5 stars based on 207 reviews">
+              &#9733; 4.9 / 5 Rating (207 Reviews)
             </span>
           </div>
           <h1>Branded Bathroom Fittings, Sanitaryware &amp; Authorised Care</h1>
@@ -1137,8 +1107,8 @@
         <div>
           <span class="eyebrow">Bathroom Spaces &amp; Surface Craft</span>
           <div class="badge-row">
-            <span class="rating-pill google-rating-badge" aria-label="4.9 out of 5 stars based on 213 Google reviews">
-              &#9733; 4.9 / 5 Rating (213 Reviews)
+            <span class="rating-pill google-rating-badge" aria-label="4.9 out of 5 stars based on 207 reviews">
+              &#9733; 4.9 / 5 Rating (207 Reviews)
             </span>
           </div>
           <h2>Branded Bathroom Fittings, Sanitaryware &amp; Authorised Care</h2>
@@ -1159,7 +1129,7 @@
           </div>
         </div>
 
-        <aside class="hero-aside" aria-label="bathkit Unit of PARRY'S CARE Showcase">
+        <aside id="bathkitLogoSection" class="hero-aside" aria-label="bathkit Unit of PARRY'S CARE Showcase">
           <div id="secondBathkitLogoStage" class="hero-logo-stage" title="Click to replay slide, ripple & wave animation">
             <img
               src="./BathkitLogo.png"
@@ -1333,7 +1303,7 @@
         <span class="eyebrow">Collections &amp; Renovations</span>
         <h2 class="section-title">Product &amp; Renovation Catalogue</h2>
         <p class="section-sub">
-          Sample mock catalogue items are shown below—filter by category, click <strong>Enquire</strong> to pre-fill the Enquiry Section, or use the builder box below to add new items later.
+          Sample mock catalogue items are shown below—filter by category or click <strong>Enquire</strong> to pre-fill the Enquiry Section.
         </p>
 
         <div class="filter-bar" role="group" aria-label="Filter catalogue by category">
@@ -1344,62 +1314,6 @@
         </div>
 
         <div id="catalogueGrid" class="grid-3"></div>
-
-        <!-- Future Catalogue Expansion / Addition Space -->
-        <div class="card" style="margin-top: 36px;">
-          <span class="eyebrow">Catalogue Builder</span>
-          <h3>Add Catalogue Item (Future Catalogue Space)</h3>
-          <p style="margin-bottom: 18px;">
-            Add new catalogue items right here to preview them in the grid, or reset back to the starter mock catalogue.
-          </p>
-          <form id="addCatalogueForm">
-            <div class="form-grid">
-              <div class="field">
-                <label for="catTitle">Product / Package Name</label>
-                <input type="text" id="catTitle" placeholder="e.g., Roca One-Piece Rimless EWC" required />
-              </div>
-              <div class="field">
-                <label for="catBrand">Brand</label>
-                <select id="catBrand">
-                  <option value="Roca">Roca</option>
-                  <option value="Parryware">Parryware</option>
-                  <option value="Hansgrohe">Hansgrohe</option>
-                  <option value="Jaquar">Jaquar</option>
-                  <option value="Cera">Cera</option>
-                  <option value="Jayna">Jayna</option>
-                  <option value="Bathkit">Bathkit</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="catCategory">Category</label>
-                <select id="catCategory">
-                  <option value="Sanitaryware">Sanitaryware</option>
-                  <option value="Showers &amp; Fittings">Showers &amp; Fittings</option>
-                  <option value="Renovation">Renovation</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="catPrice">Indicative Price / Note</label>
-                <input type="text" id="catPrice" placeholder="e.g., Sample Price · On Request" />
-              </div>
-            </div>
-            <div class="form-grid">
-              <div class="field">
-                <label for="catImage">Image URL (Optional)</label>
-                <input type="url" id="catImage" placeholder="https://..." />
-              </div>
-              <div class="field">
-                <label for="catDesc">Short Description</label>
-                <input type="text" id="catDesc" placeholder="Finish, model type, or installation note" required />
-              </div>
-            </div>
-            <div class="hero-actions">
-              <button type="submit" class="btn btn-sm">Add to Catalogue Preview</button>
-              <button type="button" id="resetCatalogueBtn" class="btn btn-sm btn-outline">Reset Mock Items</button>
-            </div>
-          </form>
-          <div id="catalogueStatus" class="status-box"></div>
-        </div>
       </div>
     </section>
 
@@ -1558,13 +1472,13 @@
       </div>
     </section>
 
-    <!-- Dynamic Customer Ratings & Reviews -->
+    <!-- Customer Ratings & Reviews -->
     <section id="reviews">
       <div class="container">
         <span class="eyebrow">Verified Feedback</span>
         <h2 class="section-title">Customer Ratings &amp; Reviews</h2>
         <p class="section-sub">
-          Rated <strong id="liveRatingValue">4.9</strong> / 5 across <strong id="liveReviewCount">214</strong> reviews for Bathkit (A unit of Parry's Care):
+          Rated <strong id="liveRatingValue">4.9</strong> / 5 across <strong id="liveReviewCount">207</strong> reviews for Bathkit (A unit of Parry's Care):
           <a
             href="https://www.google.com/maps/search/?api=1&query=Bathkit"
             target="_blank"
@@ -1574,44 +1488,6 @@
             Bathkit on Google
           </a>
         </p>
-
-        <div class="review-meta-bar">
-          <div>
-            <strong>Dynamic Google Rating Sync:</strong>
-            <span id="reviewSyncStatus">Showing 4.9 ★ · 214 reviews (Auto-updates from configured Google feed or saved update)</span>
-          </div>
-          <div class="hero-actions">
-            <button type="button" id="refreshReviewsBtn" class="btn btn-sm btn-outline">Sync Now</button>
-            <button type="button" id="toggleReviewUpdaterBtn" class="btn btn-sm">Update Rating / Count</button>
-          </div>
-        </div>
-
-        <div id="reviewUpdaterPanel" class="card" style="display: none; margin-bottom: 28px;">
-          <h3>Update Google Rating &amp; Review Count</h3>
-          <p style="margin-bottom: 16px;">
-            Set an external Google rating JSON URL (<code>window.BATHKIT_GOOGLE_REVIEWS_URL</code>) for automatic live updates, or enter the latest Google rating and review count here to update the page immediately.
-          </p>
-          <form id="updateRatingForm">
-            <div class="form-grid">
-              <div class="field">
-                <label for="ratingInput">Google Rating (out of 5)</label>
-                <input type="number" id="ratingInput" step="0.1" min="1" max="5" value="4.9" required />
-              </div>
-              <div class="field">
-                <label for="reviewCountInput">Total Google Reviews</label>
-                <input type="number" id="reviewCountInput" min="0" step="1" value="214" required />
-              </div>
-              <div class="field">
-                <label for="reviewFeedUrlInput">Optional JSON Feed URL</label>
-                <input type="url" id="reviewFeedUrlInput" placeholder="https://your-endpoint.example/google-reviews.json" />
-              </div>
-            </div>
-            <div class="hero-actions">
-              <button type="submit" class="btn btn-sm">Save &amp; Apply Rating</button>
-              <button type="button" id="resetRatingBtn" class="btn btn-sm btn-outline">Reset Default (4.9 · 214)</button>
-            </div>
-          </form>
-        </div>
 
         <div class="grid-3">
           <article class="card">
@@ -1686,7 +1562,7 @@
               </li>
               <li>
                 <span class="info-label">Rating &amp; Reviews</span>
-                <span id="visitRatingSummary">4.9 &#9733; &middot; 214 reviews</span>
+                <span id="visitRatingSummary">4.9 &#9733; &middot; 207 reviews</span>
               </li>
               <li>
                 <span class="info-label">Hours</span>
@@ -1730,7 +1606,7 @@
                 src="https://maps.google.com/maps?q=Bathkit&amp;hl=en&amp;z=15&amp;output=embed"
               ></iframe>
               <div class="bathkit-place-details">
-                <div><strong>Bathkit A unit of Parryscare Kalikapur Branch</strong> · 4.9/5 (214 reviews)</div>
+                <div><strong>Bathkit A unit of Parryscare Kalikapur Branch</strong> · <span id="mapPlaceRating">4.9/5 (207 reviews)</span></div>
                 <div>202, Purbachal Main Rd, Sukhpally, Haltu, Kolkata, West Bengal 700078</div>
                 <div>Mon–Fri: 10 AM – 8 PM · Sat–Sun: 10 AM – 8:30 PM · Phone: <a href="tel:03340011140" class="link-inline">033 4001 1140</a> · Email: <a href="mailto:service@parryscare.com" class="link-inline email-address" data-email-action="visit">service@parryscare.com</a></div>
               </div>
@@ -1757,16 +1633,48 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Replay wave + ripple + slide animation on second Bathkit logo when clicked
-    (function initSecondBathkitLogoAnimation() {
+    // Start second Bathkit logo wave + ripple + slide animation only when scrolled to its section
+    (function initScrollTriggeredBathkitLogoAnimation() {
+      const targetSection = document.getElementById("bathkitLogoSection") || document.getElementById("secondBathkitLogoStage");
       const stage = document.getElementById("secondBathkitLogoStage");
-      if (!stage) return;
-      stage.addEventListener("click", () => {
-        stage.classList.remove("replay-anim");
-        stage.setAttribute("data-reset", String(Date.now()));
+      if (!targetSection || !stage) return;
+
+      let hasTriggeredOnScroll = false;
+
+      const triggerAnimation = () => {
+        stage.classList.remove("is-animated");
         void stage.offsetWidth;
-        stage.classList.add("replay-anim");
-      });
+        stage.classList.add("is-animated");
+      };
+
+      const checkScrollPosition = () => {
+        if (hasTriggeredOnScroll) return;
+        const rect = targetSection.getBoundingClientRect();
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        if (rect.top <= viewportHeight * 0.88 && rect.bottom >= 0) {
+          hasTriggeredOnScroll = true;
+          triggerAnimation();
+        }
+      };
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!hasTriggeredOnScroll && entry.isIntersecting) {
+                hasTriggeredOnScroll = true;
+                triggerAnimation();
+                observer.disconnect();
+              }
+            });
+          },
+          { threshold: 0.2 }
+        );
+        observer.observe(targetSection);
+      }
+
+      window.addEventListener("scroll", checkScrollPosition, { passive: true });
+      stage.addEventListener("click", triggerAnimation);
     })();
 
     // Ensure top banner video stays muted and starts playing automatically without sound
@@ -1794,19 +1702,12 @@
       });
     })();
 
-    // Google Store Search Helper ("Bathkit")
-    function getBathkitGoogleSearchUrl(queryText) {
-      const q = (queryText || "Bathkit").trim();
-      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
-    }
-
-    // Dynamic Google Reviews Rating & Count Updater
+    // Silent Background Rating & Review Count Refresh on Website Open
     const REVIEW_STORAGE_KEY = "bathkit_google_reviews_v1";
     const defaultGoogleReviewData = {
       rating: 4.9,
-      reviewCount: 214,
-      feedUrl: window.BATHKIT_GOOGLE_REVIEWS_URL || "",
-      updatedAt: null
+      reviewCount: 207,
+      feedUrl: window.BATHKIT_GOOGLE_REVIEWS_URL || ""
     };
 
     function loadGoogleReviewData() {
@@ -1816,9 +1717,8 @@
         const parsed = JSON.parse(raw);
         return {
           rating: typeof parsed.rating === "number" ? parsed.rating : Number(parsed.rating) || 4.9,
-          reviewCount: typeof parsed.reviewCount === "number" ? parsed.reviewCount : Number(parsed.reviewCount) || 214,
-          feedUrl: parsed.feedUrl || window.BATHKIT_GOOGLE_REVIEWS_URL || "",
-          updatedAt: parsed.updatedAt || null
+          reviewCount: typeof parsed.reviewCount === "number" ? parsed.reviewCount : Number(parsed.reviewCount) || 207,
+          feedUrl: parsed.feedUrl || window.BATHKIT_GOOGLE_REVIEWS_URL || ""
         };
       } catch (_) {
         return { ...defaultGoogleReviewData };
@@ -1833,50 +1733,34 @@
 
     let googleReviewData = loadGoogleReviewData();
 
-    function applyGoogleReviewsToDom(data, sourceLabel) {
+    function applyGoogleReviewsToDom(data) {
       const formattedRating = Number(data.rating).toFixed(1);
       const formattedCount = Number(data.reviewCount).toLocaleString("en-IN");
 
       document.querySelectorAll(".google-rating-badge").forEach((badge) => {
         badge.innerHTML = `&#9733; ${formattedRating} / 5 Rating (${formattedCount} Reviews)`;
-        badge.setAttribute("aria-label", `${formattedRating} out of 5 stars based on ${formattedCount} Google reviews`);
+        badge.setAttribute("aria-label", `${formattedRating} out of 5 stars based on ${formattedCount} reviews`);
       });
 
       const liveRatingEl = document.getElementById("liveRatingValue");
       const liveCountEl = document.getElementById("liveReviewCount");
       const visitSummaryEl = document.getElementById("visitRatingSummary");
-      const statusEl = document.getElementById("reviewSyncStatus");
+      const mapPlaceRatingEl = document.getElementById("mapPlaceRating");
 
       if (liveRatingEl) liveRatingEl.textContent = formattedRating;
       if (liveCountEl) liveCountEl.textContent = formattedCount;
       if (visitSummaryEl) visitSummaryEl.innerHTML = `${formattedRating} &#9733; &middot; ${formattedCount} reviews`;
-
-      const ratingInput = document.getElementById("ratingInput");
-      const reviewCountInput = document.getElementById("reviewCountInput");
-      const feedUrlInput = document.getElementById("reviewFeedUrlInput");
-      if (ratingInput) ratingInput.value = formattedRating;
-      if (reviewCountInput) reviewCountInput.value = Number(data.reviewCount);
-      if (feedUrlInput) feedUrlInput.value = data.feedUrl || "";
-
-      if (statusEl) {
-        const timeText = data.updatedAt ? ` · Last checked: ${new Date(data.updatedAt).toLocaleString()}` : "";
-        statusEl.textContent = `Showing ${formattedRating} ★ · ${formattedCount} reviews (${sourceLabel || "Active"})${timeText}`;
-      }
+      if (mapPlaceRatingEl) mapPlaceRatingEl.textContent = `${formattedRating}/5 (${formattedCount} reviews)`;
     }
 
-    async function syncGoogleReviews(isManual) {
+    async function refreshReviewsInBackground() {
+      applyGoogleReviewsToDom(googleReviewData);
       const urlToFetch = googleReviewData.feedUrl || window.BATHKIT_GOOGLE_REVIEWS_URL || "";
-      if (!urlToFetch) {
-        applyGoogleReviewsToDom(googleReviewData, googleReviewData.updatedAt ? "Saved Update" : "Default");
-        if (isManual) {
-          document.getElementById("reviewUpdaterPanel").style.display = "block";
-        }
-        return;
-      }
+      if (!urlToFetch) return;
 
       try {
         const response = await fetch(urlToFetch, { cache: "no-store" });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        if (!response.ok) return;
         const payload = await response.json();
         const nextRating = Number(payload.rating ?? payload.user_ratings_total_rating ?? googleReviewData.rating);
         const nextCount = Number(payload.reviewCount ?? payload.user_ratings_total ?? payload.reviews_count ?? googleReviewData.reviewCount);
@@ -1886,60 +1770,17 @@
             ...googleReviewData,
             rating: nextRating,
             reviewCount: nextCount,
-            feedUrl: urlToFetch,
-            updatedAt: new Date().toISOString()
+            feedUrl: urlToFetch
           };
           saveGoogleReviewData(googleReviewData);
-          applyGoogleReviewsToDom(googleReviewData, "Synced from Google Feed");
-          return;
+          applyGoogleReviewsToDom(googleReviewData);
         }
-      } catch (_) {
-        // Fall back gracefully to cached/default values if external feed is unreachable
-      }
-
-      applyGoogleReviewsToDom(googleReviewData, "Cached / Default");
+      } catch (_) {}
     }
 
-    document.getElementById("toggleReviewUpdaterBtn").addEventListener("click", () => {
-      const panel = document.getElementById("reviewUpdaterPanel");
-      panel.style.display = panel.style.display === "none" ? "block" : "none";
-    });
+    refreshReviewsInBackground();
 
-    document.getElementById("refreshReviewsBtn").addEventListener("click", () => {
-      syncGoogleReviews(true);
-    });
-
-    document.getElementById("updateRatingForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const rating = Number(document.getElementById("ratingInput").value);
-      const reviewCount = Number(document.getElementById("reviewCountInput").value);
-      const feedUrl = document.getElementById("reviewFeedUrlInput").value.trim();
-
-      googleReviewData = {
-        rating: Number.isNaN(rating) ? 4.9 : rating,
-        reviewCount: Number.isNaN(reviewCount) ? 214 : reviewCount,
-        feedUrl,
-        updatedAt: new Date().toISOString()
-      };
-      saveGoogleReviewData(googleReviewData);
-      applyGoogleReviewsToDom(googleReviewData, "Manual Update");
-
-      if (feedUrl) {
-        await syncGoogleReviews(false);
-      }
-    });
-
-    document.getElementById("resetRatingBtn").addEventListener("click", () => {
-      googleReviewData = { ...defaultGoogleReviewData, updatedAt: new Date().toISOString() };
-      saveGoogleReviewData(googleReviewData);
-      applyGoogleReviewsToDom(googleReviewData, "Reset to Default");
-    });
-
-    applyGoogleReviewsToDom(googleReviewData, googleReviewData.updatedAt ? "Saved Update" : "Default");
-    syncGoogleReviews(false);
-
-    // Catalogue Logic
-    const STORAGE_KEY = "bathkit_catalogue_draft_v1";
+    // Catalogue Filtering & Enquiry Pre-fill
     const defaultCatalogueItems = [
       {
         id: "BK-101",
@@ -1997,28 +1838,8 @@
       }
     ];
 
-    function loadSavedCatalogue() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return [...defaultCatalogueItems];
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length ? parsed : [...defaultCatalogueItems];
-      } catch (_) {
-        return [...defaultCatalogueItems];
-      }
-    }
-
-    function saveCatalogue() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(catalogueItems));
-      } catch (_) {}
-    }
-
-    let catalogueItems = loadSavedCatalogue();
     let activeFilter = "All";
-
     const catalogueGrid = document.getElementById("catalogueGrid");
-    const catalogueStatus = document.getElementById("catalogueStatus");
 
     function escapeAttr(str) {
       return String(str).replace(/"/g, "&quot;").replace(/'/g, "&#39;");
@@ -2026,30 +1847,26 @@
 
     function renderCatalogue() {
       const filtered = activeFilter === "All"
-        ? catalogueItems
-        : catalogueItems.filter((item) => item.category === activeFilter);
+        ? defaultCatalogueItems
+        : defaultCatalogueItems.filter((item) => item.category === activeFilter);
 
-      if (!filtered.length) {
-        catalogueGrid.innerHTML = `<div class="card"><p>No items in "${activeFilter}" yet.</p></div>`;
-      } else {
-        catalogueGrid.innerHTML = filtered.map((item) => `
-          <article class="catalogue-card">
-            <img src="${escapeAttr(item.image)}" alt="${escapeAttr(item.title)}" class="catalogue-img" loading="lazy" />
-            <div class="catalogue-body">
-              <div class="catalogue-meta">
-                <span>${item.brand} &middot; ${item.id}</span>
-                <span>${item.category}</span>
-              </div>
-              <div class="catalogue-title">${item.title}</div>
-              <p class="catalogue-desc">${item.description}</p>
-              <div class="catalogue-footer">
-                <span class="price-tag">${item.price}</span>
-                <button type="button" class="btn btn-sm enquire-item-btn" data-item-title="${escapeAttr(item.title)}">Enquire</button>
-              </div>
+      catalogueGrid.innerHTML = filtered.map((item) => `
+        <article class="catalogue-card">
+          <img src="${escapeAttr(item.image)}" alt="${escapeAttr(item.title)}" class="catalogue-img" loading="lazy" />
+          <div class="catalogue-body">
+            <div class="catalogue-meta">
+              <span>${item.brand} &middot; ${item.id}</span>
+              <span>${item.category}</span>
             </div>
-          </article>
-        `).join("");
-      }
+            <div class="catalogue-title">${item.title}</div>
+            <p class="catalogue-desc">${item.description}</p>
+            <div class="catalogue-footer">
+              <span class="price-tag">${item.price}</span>
+              <button type="button" class="btn btn-sm enquire-item-btn" data-item-title="${escapeAttr(item.title)}">Enquire</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
 
       document.querySelectorAll(".enquire-item-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -2070,45 +1887,6 @@
         activeFilter = btn.getAttribute("data-filter");
         renderCatalogue();
       });
-    });
-
-    document.getElementById("addCatalogueForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const title = document.getElementById("catTitle").value.trim();
-      const brand = document.getElementById("catBrand").value;
-      const category = document.getElementById("catCategory").value;
-      const price = document.getElementById("catPrice").value.trim() || "Sample Price · On Request";
-      const imageInput = document.getElementById("catImage").value.trim();
-      const image = imageInput || "https://image.made-in-china.com/202f0j00IJRWsTNyPAqd/Sanitary-Ware-Modern-Bathroom-Waterfall-Single-Handle-Brass-Chrome-Wash-Basin-Faucet.webp";
-      const description = document.getElementById("catDesc").value.trim();
-
-      const newItem = {
-        id: `BK-${100 + catalogueItems.length + 1}`,
-        title,
-        brand,
-        category,
-        price,
-        image,
-        description
-      };
-      catalogueItems.push(newItem);
-      saveCatalogue();
-      activeFilter = "All";
-      document.querySelectorAll(".filter-btn").forEach((b) => {
-        b.classList.toggle("active", b.getAttribute("data-filter") === "All");
-      });
-      renderCatalogue();
-      e.target.reset();
-      catalogueStatus.style.display = "block";
-      catalogueStatus.textContent = `Added "${newItem.title}" (${newItem.id}) to the preview catalogue.`;
-    });
-
-    document.getElementById("resetCatalogueBtn").addEventListener("click", () => {
-      catalogueItems = [...defaultCatalogueItems];
-      saveCatalogue();
-      renderCatalogue();
-      catalogueStatus.style.display = "block";
-      catalogueStatus.textContent = "Catalogue reset to initial mock items.";
     });
 
     // Enquiry Form Logic -> Email: service@parryscare.com (Mail App + Gmail Web + Outlook Web + WhatsApp)
@@ -2245,7 +2023,6 @@
       window.open(`https://wa.me/918697931751?text=${msg}`, "_blank", "noopener,noreferrer");
     });
 
-    // Enhance direct email links to also offer quick webmail fallback if mail app is not configured
     document.querySelectorAll('a[data-email-action]').forEach((link) => {
       link.addEventListener("click", () => {
         const actionType = link.getAttribute("data-email-action");
