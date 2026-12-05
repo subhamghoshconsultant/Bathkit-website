@@ -83,7 +83,7 @@
 
     /* Header / Nav */
     header {
-      background: rgba(11, 15, 23, 0.92);
+      background: rgba(11, 15, 23, 0.94);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -96,25 +96,30 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 96px;
+      min-height: 108px;
       gap: 18px;
       flex-wrap: wrap;
       padding: 12px 0;
     }
 
-    /* Large Bathkit Brand Logo Lockup */
+    /* Big Bathkit Logo Lockup in Header */
     .brand-lockup {
       display: inline-flex;
       align-items: center;
       gap: 14px;
     }
 
-    .bathkit-logo-svg {
-      width: 66px;
-      height: 66px;
-      flex-shrink: 0;
+    .bathkit-header-logo {
+      height: 78px;
+      width: auto;
+      max-width: 280px;
+      object-fit: contain;
       display: block;
-      filter: drop-shadow(0 6px 16px rgba(29, 95, 214, 0.28));
+      background: #ffffff;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(198, 156, 93, 0.45);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
     }
 
     .brand-meta {
@@ -122,22 +127,12 @@
       flex-direction: column;
     }
 
-    .brand {
-      font-family: var(--font-display);
-      font-size: 2.35rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      color: var(--ink);
-      line-height: 0.98;
-    }
-
     .brand-sub {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--bronze);
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.16em;
-      margin-top: 6px;
+      letter-spacing: 0.15em;
     }
 
     nav {
@@ -291,7 +286,7 @@
       line-height: 1.7;
     }
 
-    /* Split Editorial Intro with Large Showroom Emblem */
+    /* Split Editorial Intro with Big Logo Showcase */
     .hero {
       padding: 68px 0;
       background: radial-gradient(circle at 85% 20%, rgba(29, 95, 214, 0.14), transparent 48%), var(--surface);
@@ -300,7 +295,7 @@
 
     .hero-split {
       display: grid;
-      grid-template-columns: 1.45fr 0.92fr;
+      grid-template-columns: 1.32fr 1.08fr;
       gap: 36px;
       align-items: center;
     }
@@ -314,35 +309,25 @@
       box-shadow: var(--shadow);
     }
 
-    .hero-logo-banner {
+    .hero-logo-stage {
+      background: #ffffff;
+      border: 1px solid rgba(198, 156, 93, 0.45);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding-bottom: 18px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid var(--border);
+      justify-content: center;
+      min-height: 150px;
     }
 
-    .hero-logo-banner .bathkit-logo-svg {
-      width: 78px;
-      height: 78px;
-    }
-
-    .hero-logo-title {
-      font-family: var(--font-display);
-      font-size: 2.1rem;
-      font-weight: 700;
-      line-height: 1;
-      color: var(--ink);
-    }
-
-    .hero-logo-caption {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--bronze);
-      font-weight: 700;
-      margin-top: 6px;
+    .bathkit-hero-logo-big {
+      width: 100%;
+      max-width: 390px;
+      max-height: 145px;
+      height: auto;
+      object-fit: contain;
+      display: block;
     }
 
     .hero-aside h3 {
@@ -766,6 +751,14 @@
       display: none;
     }
 
+    .webmail-bar {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
     /* Enquiry Cards */
     .enquiry-number {
       font-family: var(--font-display);
@@ -899,13 +892,9 @@
         display: none;
       }
 
-      .bathkit-logo-svg {
-        width: 54px;
-        height: 54px;
-      }
-
-      .brand {
-        font-size: 1.95rem;
+      .bathkit-header-logo {
+        height: 60px;
+        max-width: 210px;
       }
 
       .brand-grid {
@@ -925,27 +914,16 @@
 <body>
   <header>
     <div class="container nav-inner">
-      <a href="#" class="brand-lockup" aria-label="Bathkit — A Unit of Parry's Care">
-        <svg class="bathkit-logo-svg" viewBox="0 0 88 88" role="img" aria-label="Bathkit Emblem">
-          <defs>
-            <linearGradient id="bkFrameGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#e1be88" />
-              <stop offset="100%" stop-color="#9e763c" />
-            </linearGradient>
-            <linearGradient id="bkBlueCore" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#2970f0" />
-              <stop offset="100%" stop-color="#1549ab" />
-            </linearGradient>
-          </defs>
-          <rect x="3" y="3" width="82" height="82" rx="18" fill="#121824" stroke="url(#bkFrameGrad)" stroke-width="2.5" />
-          <path d="M18 47 H70 L66 63 C65 67 61 69 57 69 H31 C27 69 23 67 22 63 Z" fill="url(#bkBlueCore)" stroke="#e1be88" stroke-width="1.4" />
-          <path d="M24 47 V27 C24 22 28 19 32 19 C36 19 38 22 38 25" fill="none" stroke="#e1be88" stroke-width="3" stroke-linecap="round" />
-          <path d="M38 30 C36.5 33 36.5 35 38 37 C39.5 35 39.5 33 38 30 Z" fill="#6aa2ff" />
-          <text x="44" y="59" text-anchor="middle" fill="#ffffff" font-family="Fraunces, Georgia, serif" font-size="14" font-weight="700" letter-spacing="1.5">BK</text>
-        </svg>
-        <div class="brand-meta">
-          <span class="brand">Bathkit</span>
-          <span class="brand-sub">A Unit of Parry's Care</span>
+      <a href="#" class="brand-lockup" aria-label="bathkit — Unit of PARRY'S CARE">
+        <img
+          src="./BathkitLogo.png"
+          alt="bathkit — Unit of PARRY'S CARE Logo"
+          class="bathkit-header-logo"
+          onerror="this.style.display='none'; document.getElementById('headerLogoFallback').style.display='flex';"
+        />
+        <div id="headerLogoFallback" class="brand-meta" style="display:none;">
+          <span style="font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: #f4f6fa; line-height: 1;">bathkit</span>
+          <span class="brand-sub">Unit of PARRY'S CARE</span>
         </div>
       </a>
       <nav aria-label="Primary Navigation">
@@ -1035,29 +1013,15 @@
           </div>
         </div>
 
-        <aside class="hero-aside" aria-label="Bathkit Brand Identity and Authorised Care">
-          <div class="hero-logo-banner">
-            <svg class="bathkit-logo-svg" viewBox="0 0 88 88" role="img" aria-label="Large Bathkit Showroom Logo">
-              <defs>
-                <linearGradient id="bkHeroFrame" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#e1be88" />
-                  <stop offset="100%" stop-color="#9e763c" />
-                </linearGradient>
-                <linearGradient id="bkHeroBlue" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#2970f0" />
-                  <stop offset="100%" stop-color="#1549ab" />
-                </linearGradient>
-              </defs>
-              <rect x="3" y="3" width="82" height="82" rx="18" fill="#121824" stroke="url(#bkHeroFrame)" stroke-width="2.5" />
-              <path d="M18 47 H70 L66 63 C65 67 61 69 57 69 H31 C27 69 23 67 22 63 Z" fill="url(#bkHeroBlue)" stroke="#e1be88" stroke-width="1.4" />
-              <path d="M24 47 V27 C24 22 28 19 32 19 C36 19 38 22 38 25" fill="none" stroke="#e1be88" stroke-width="3" stroke-linecap="round" />
-              <path d="M38 30 C36.5 33 36.5 35 38 37 C39.5 35 39.5 33 38 30 Z" fill="#6aa2ff" />
-              <text x="44" y="59" text-anchor="middle" fill="#ffffff" font-family="Fraunces, Georgia, serif" font-size="14" font-weight="700" letter-spacing="1.5">BK</text>
-            </svg>
-            <div>
-              <div class="hero-logo-title">BATHKIT</div>
-              <div class="hero-logo-caption">Parry's Care · Haltu, Kolkata</div>
-            </div>
+        <aside class="hero-aside" aria-label="bathkit Unit of PARRY'S CARE Showcase">
+          <div class="hero-logo-stage">
+            <img
+              src="./BathkitLogo.png"
+              alt="bathkit — Unit of PARRY'S CARE Official Logo"
+              class="bathkit-hero-logo-big"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <div style="display:none; text-align:center; color:#0b0f17; font-family:var(--font-display); font-size:2rem; font-weight:700;">bathkit · Unit of PARRY'S CARE</div>
           </div>
           <h3>West Bengal Authorised Care</h3>
           <p>
@@ -1299,12 +1263,12 @@
         <span class="eyebrow">Direct Assistance</span>
         <h2 class="section-title">Enquiry Section</h2>
         <p class="section-sub">
-          Send an enquiry directly to <strong class="email-address">email: service@parryscare.com</strong>, add your email if you want a reply, or connect via WhatsApp and phone for showroom visits, renovations, and Roca &amp; Parryware customer care.
+          Send an enquiry to <strong class="email-address">Email: service@parryscare.com</strong> via your mail app, Gmail / Outlook webmail, or WhatsApp and phone for showroom visits, renovations, and Roca &amp; Parryware customer care.
         </p>
 
         <div class="grid-2">
           <div class="card">
-            <h3>Enquiry Form — <span class="email-address">email: service@parryscare.com</span></h3>
+            <h3>Enquiry Form — <span class="email-address">Email: service@parryscare.com</span></h3>
             <form id="enquiryForm" style="margin-top: 16px;">
               <div class="form-grid">
                 <div class="field">
@@ -1340,8 +1304,9 @@
                 <textarea id="enqNotes" rows="3" placeholder="Mention brand preference, renovation scope, or service issue..."></textarea>
               </div>
               <div class="hero-actions">
-                <button type="submit" class="btn">Send Email (<span class="email-address">service@parryscare.com</span>)</button>
-                <button type="button" id="copyEnquiryEmailBtn" class="btn btn-outline">Copy Enquiry &amp; Email</button>
+                <button type="submit" class="btn">Open in Mail App</button>
+                <button type="button" id="openGmailWebBtn" class="btn btn-outline">Open in Gmail Web</button>
+                <button type="button" id="openOutlookWebBtn" class="btn btn-outline">Open in Outlook Web</button>
                 <button type="button" id="sendEnquiryWaBtn" class="btn btn-wa">Send via WhatsApp</button>
               </div>
             </form>
@@ -1353,7 +1318,7 @@
             <ul class="info-list" style="margin-top: 16px;">
               <li>
                 <span class="info-label">Enquiry Email</span>
-                <a href="mailto:service@parryscare.com" class="link-inline email-address">email: service@parryscare.com</a> — Include your email in the form if you want a reply.
+                <a href="mailto:service@parryscare.com" class="link-inline email-address" data-email-action="enquiry">Email: service@parryscare.com</a> — Opens in your mail app or webmail client.
               </li>
               <li>
                 <span class="info-label">1. Showroom Walkthrough</span>
@@ -1382,26 +1347,26 @@
         <span class="eyebrow">Volume &amp; Project Supply</span>
         <h2 class="section-title">Bulk Order &amp; Project Enquiries</h2>
         <p class="section-sub">
-          Dedicated contact channels for bulk order stock requirements, builder/commercial project requirements, and email enquiries to <strong class="email-address">email: service@parryscare.com</strong>.
+          Dedicated contact channels for bulk order stock requirements, builder/commercial project requirements, and <strong class="email-address">Email: service@parryscare.com</strong>.
         </p>
 
         <div class="grid-2">
           <div class="card">
             <h3>Bulk Order Enquiry</h3>
             <p>
-              For bulk order stock, retail replenishment, and volume orders of bathroom fittings and sanitaryware, send to <a href="mailto:service@parryscare.com" class="link-inline email-address">email: service@parryscare.com</a> or call our main showroom number:
+              For bulk order stock, retail replenishment, and volume orders of bathroom fittings and sanitaryware, reach <span class="email-address">Email: service@parryscare.com</span> or call our main showroom number:
             </p>
             <a href="tel:03340011140" class="enquiry-number">033 4001 1140</a>
             <div class="hero-actions">
               <a href="tel:03340011140" class="btn">Call 033 4001 1140</a>
-              <a href="mailto:service@parryscare.com?subject=Bathkit%20Bulk%20Order%20Enquiry" class="btn btn-outline">email: service@parryscare.com</a>
+              <a href="mailto:service@parryscare.com?subject=Bathkit%20Bulk%20Order%20Enquiry" class="btn btn-outline email-address" data-email-action="bulk">Email: service@parryscare.com</a>
             </div>
           </div>
 
           <div class="card">
             <h3>Project Enquiry</h3>
             <p>
-              For residential housing projects, commercial developments, architects, contractors, and multi-unit project supply, reach our project desk or send to <a href="mailto:service@parryscare.com" class="link-inline email-address">email: service@parryscare.com</a>:
+              For residential housing projects, commercial developments, architects, contractors, and multi-unit project supply, reach our project desk or <span class="email-address">Email: service@parryscare.com</span>:
             </p>
             <a href="tel:8697931751" class="enquiry-number">8697931751</a>
             <div class="hero-actions">
@@ -1426,20 +1391,21 @@
         <span class="eyebrow">Work With Us</span>
         <h2 class="section-title">Career Opportunities</h2>
         <p class="section-sub">
-          Interested in working with <strong>Bathkit</strong> (a unit of <strong>Parry's Care</strong>) in sales, showroom operations, or service support? Connect directly via <strong class="email-address">email: service@parryscare.com</strong>.
+          Interested in working with <strong>Bathkit</strong> (a unit of <strong>Parry's Care</strong>) in sales, showroom operations, or service support? Connect directly via <strong class="email-address">Email: service@parryscare.com</strong>.
         </p>
 
         <div class="card">
           <h3>Join Our Team</h3>
           <p style="margin-bottom: 20px;">
-            Send your resume, contact details, and preferred role to <a href="mailto:service@parryscare.com?subject=Career%20Application%20%E2%80%94%20Bathkit%20%2F%20Parry's%20Care" class="link-inline email-address">email: service@parryscare.com</a> to connect with our team.
+            Send your resume, contact details, and preferred role to <a href="mailto:service@parryscare.com?subject=Career%20Application%20%E2%80%94%20Bathkit%20%2F%20Parry's%20Care" class="link-inline email-address" data-email-action="career">Email: service@parryscare.com</a> to connect with our team.
           </p>
           <div class="hero-actions">
             <a
               href="mailto:service@parryscare.com?subject=Career%20Application%20%E2%80%94%20Bathkit%20%2F%20Parry's%20Care&body=Hello%20Parry's%20Care%20Team%2C%0A%0AI%20would%20like%20to%20apply%20for%20a%20career%20opportunity.%0A%0AName%3A%20%0APhone%3A%20%0APreferred%20Role%3A%20"
-              class="btn"
+              class="btn email-address"
+              data-email-action="career"
             >
-              Connect via Email (<span class="email-address">service@parryscare.com</span>)
+              Email: service@parryscare.com
             </a>
           </div>
         </div>
@@ -1540,7 +1506,7 @@
               </li>
               <li>
                 <span class="info-label">Email</span>
-                <a href="mailto:service@parryscare.com" class="link-inline email-address">email: service@parryscare.com</a>
+                <a href="mailto:service@parryscare.com" class="link-inline email-address" data-email-action="visit">Email: service@parryscare.com</a>
               </li>
               <li>
                 <span class="info-label">Call Number (Calls Only · Bulk Order &amp; Showroom)</span>
@@ -1586,7 +1552,7 @@
               >
                 Search Bathkit Kalikapur on Google
               </a>
-              <a href="mailto:service@parryscare.com" class="btn btn-outline"><span class="email-address">email: service@parryscare.com</span></a>
+              <a href="mailto:service@parryscare.com" class="btn btn-outline email-address" data-email-action="visit">Email: service@parryscare.com</a>
               <a
                 class="btn btn-wa"
                 target="_blank"
@@ -1607,7 +1573,7 @@
       <div>&copy; <span id="year"></span> Bathkit (A Unit of Parry's Care). All rights reserved.</div>
       <div>
         202, Purbachal Main Rd, Haltu, Kolkata 700078 &middot;
-        <a href="mailto:service@parryscare.com" class="link-inline email-address">email: service@parryscare.com</a> &middot;
+        <a href="mailto:service@parryscare.com" class="link-inline email-address" data-email-action="footer">Email: service@parryscare.com</a> &middot;
         <a href="tel:03340011140" class="link-inline">033 4001 1140</a>
       </div>
     </div>
@@ -1958,11 +1924,11 @@
       catalogueStatus.textContent = "Catalogue reset to initial mock items.";
     });
 
-    // Enquiry Form Logic -> email: service@parryscare.com + optional client reply email + WhatsApp
+    // Enquiry Form Logic -> Email: service@parryscare.com (Mail App + Gmail Web + Outlook Web + WhatsApp)
     const TARGET_ENQUIRY_EMAIL = "service@parryscare.com";
 
     function encodeMailtoParam(value) {
-      return encodeURIComponent(String(value)).replace(/%20/g, "%20");
+      return encodeURIComponent(String(value));
     }
 
     function getEnquiryFields() {
@@ -1992,21 +1958,67 @@
       ].join("\r\n");
     }
 
-    function launchMailtoEnquiry(data) {
+    function buildMailtoUrl(toEmail, subjectText, bodyText, ccEmail) {
+      const params = [`subject=${encodeMailtoParam(subjectText)}`, `body=${encodeMailtoParam(bodyText)}`];
+      if (ccEmail) {
+        params.push(`cc=${encodeMailtoParam(ccEmail)}`);
+      }
+      return `mailto:${toEmail}?${params.join("&")}`;
+    }
+
+    function buildGmailWebUrl(toEmail, subjectText, bodyText, ccEmail) {
+      const url = new URL("https://mail.google.com/mail/");
+      url.searchParams.set("view", "cm");
+      url.searchParams.set("fs", "1");
+      url.searchParams.set("to", toEmail);
+      url.searchParams.set("su", subjectText);
+      url.searchParams.set("body", bodyText.replace(/\r\n/g, "\n"));
+      if (ccEmail) {
+        url.searchParams.set("cc", ccEmail);
+      }
+      return url.toString();
+    }
+
+    function buildOutlookWebUrl(toEmail, subjectText, bodyText, ccEmail) {
+      const url = new URL("https://outlook.office.com/mail/deeplink/compose");
+      url.searchParams.set("to", toEmail);
+      url.searchParams.set("subject", subjectText);
+      url.searchParams.set("body", bodyText.replace(/\r\n/g, "\n"));
+      if (ccEmail) {
+        url.searchParams.set("cc", ccEmail);
+      }
+      return url.toString();
+    }
+
+    function showEnquiryStatus(data, modeLabel) {
       const subjectText = `Bathkit Enquiry: ${data.type} - ${data.name}`;
       const bodyText = buildEnquiryBody(data);
-      const params = [`subject=${encodeMailtoParam(subjectText)}`, `body=${encodeMailtoParam(bodyText)}`];
-      if (data.clientEmail) {
-        params.push(`cc=${encodeMailtoParam(data.clientEmail)}`);
-      }
-      const mailtoUrl = `mailto:${TARGET_ENQUIRY_EMAIL}?${params.join("&")}`;
+      const mailtoUrl = buildMailtoUrl(TARGET_ENQUIRY_EMAIL, subjectText, bodyText, data.clientEmail);
+      const gmailUrl = buildGmailWebUrl(TARGET_ENQUIRY_EMAIL, subjectText, bodyText, data.clientEmail);
+      const outlookUrl = buildOutlookWebUrl(TARGET_ENQUIRY_EMAIL, subjectText, bodyText, data.clientEmail);
 
       const status = document.getElementById("enquiryStatus");
       status.style.display = "block";
       const replyInfo = data.clientEmail
         ? ` Reply email (${data.clientEmail}) included.`
         : " No reply email entered.";
-      status.innerHTML = `Prepared enquiry for <strong class="email-address">email: ${TARGET_ENQUIRY_EMAIL}</strong> (${data.type} on ${data.date}).${replyInfo} <a href="${mailtoUrl}" class="link-inline email-address">Click here if your email app did not open</a>.`;
+
+      status.innerHTML = `
+        <div><strong>${modeLabel}:</strong> <span class="email-address">Email: ${TARGET_ENQUIRY_EMAIL}</span> (${data.type} on ${data.date}).${replyInfo}</div>
+        <div class="webmail-bar">
+          <a href="${mailtoUrl}" class="btn btn-sm">Mail App</a>
+          <a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">Gmail Web</a>
+          <a href="${outlookUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">Outlook Web</a>
+        </div>
+      `;
+    }
+
+    function launchMailAppEnquiry(data) {
+      const subjectText = `Bathkit Enquiry: ${data.type} - ${data.name}`;
+      const bodyText = buildEnquiryBody(data);
+      const mailtoUrl = buildMailtoUrl(TARGET_ENQUIRY_EMAIL, subjectText, bodyText, data.clientEmail);
+
+      showEnquiryStatus(data, "Opened in Mail App");
 
       const trigger = document.createElement("a");
       trigger.href = mailtoUrl;
@@ -2019,28 +2031,59 @@
     document.getElementById("enquiryForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const data = getEnquiryFields();
-      launchMailtoEnquiry(data);
+      launchMailAppEnquiry(data);
     });
 
-    document.getElementById("copyEnquiryEmailBtn").addEventListener("click", async () => {
+    document.getElementById("openGmailWebBtn").addEventListener("click", () => {
       const data = getEnquiryFields();
-      const fullText = `To: email: ${TARGET_ENQUIRY_EMAIL}\nSubject: Bathkit Enquiry: ${data.type} - ${data.name}\n\n${buildEnquiryBody(data).replace(/\r\n/g, "\n")}`;
-      const status = document.getElementById("enquiryStatus");
-      status.style.display = "block";
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(fullText);
-        }
-        status.innerHTML = `Copied recipient (<strong class="email-address">email: ${TARGET_ENQUIRY_EMAIL}</strong>) and enquiry details to your clipboard.`;
-      } catch (_) {
-        status.innerHTML = `Recipient email: <strong class="email-address">email: ${TARGET_ENQUIRY_EMAIL}</strong>. Please copy your form details and send to <strong class="email-address">${TARGET_ENQUIRY_EMAIL}</strong>.`;
-      }
+      const subjectText = `Bathkit Enquiry: ${data.type} - ${data.name}`;
+      const bodyText = buildEnquiryBody(data);
+      const gmailUrl = buildGmailWebUrl(TARGET_ENQUIRY_EMAIL, subjectText, bodyText, data.clientEmail);
+      showEnquiryStatus(data, "Opened in Gmail Web");
+      window.open(gmailUrl, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("openOutlookWebBtn").addEventListener("click", () => {
+      const data = getEnquiryFields();
+      const subjectText = `Bathkit Enquiry: ${data.type} - ${data.name}`;
+      const bodyText = buildEnquiryBody(data);
+      const outlookUrl = buildOutlookWebUrl(TARGET_ENQUIRY_EMAIL, subjectText, bodyText, data.clientEmail);
+      showEnquiryStatus(data, "Opened in Outlook Web");
+      window.open(outlookUrl, "_blank", "noopener,noreferrer");
     });
 
     document.getElementById("sendEnquiryWaBtn").addEventListener("click", () => {
       const data = getEnquiryFields();
       const msg = encodeURIComponent(buildEnquiryBody(data).replace(/\r\n/g, "\n"));
       window.open(`https://wa.me/918697931751?text=${msg}`, "_blank", "noopener,noreferrer");
+    });
+
+    // Enhance direct email links to also offer quick webmail fallback if mail app is not configured
+    document.querySelectorAll('a[data-email-action]').forEach((link) => {
+      link.addEventListener("click", () => {
+        const actionType = link.getAttribute("data-email-action");
+        const subjectMap = {
+          bulk: "Bathkit Bulk Order Enquiry",
+          career: "Career Application — Bathkit / Parry's Care",
+          visit: "Bathkit Showroom & Care Enquiry",
+          footer: "Bathkit Showroom Enquiry",
+          enquiry: "Bathkit Enquiry"
+        };
+        const subj = subjectMap[actionType] || "Bathkit Enquiry";
+        const enquirySec = document.getElementById("enquiry");
+        const status = document.getElementById("enquiryStatus");
+        if (enquirySec && status) {
+          status.style.display = "block";
+          status.innerHTML = `
+            <div>Preparing <span class="email-address">Email: ${TARGET_ENQUIRY_EMAIL}</span> (${subj}). If your desktop/mobile mail app does not open automatically, use webmail below:</div>
+            <div class="webmail-bar">
+              <a href="${buildMailtoUrl(TARGET_ENQUIRY_EMAIL, subj, "Hello Bathkit (Parry's Care),", "")}" class="btn btn-sm">Mail App</a>
+              <a href="${buildGmailWebUrl(TARGET_ENQUIRY_EMAIL, subj, "Hello Bathkit (Parry's Care),", "")}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">Gmail Web</a>
+              <a href="${buildOutlookWebUrl(TARGET_ENQUIRY_EMAIL, subj, "Hello Bathkit (Parry's Care),", "")}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">Outlook Web</a>
+            </div>
+          `;
+        }
+      });
     });
 
     renderCatalogue();
