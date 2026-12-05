@@ -96,13 +96,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 108px;
+      min-height: 132px;
       gap: 18px;
       flex-wrap: wrap;
-      padding: 12px 0;
+      padding: 14px 0;
     }
 
-    /* Big Bathkit Logo Lockup in Header */
+    /* Extra-Large Topmost Bathkit Logo Lockup in Header */
     .brand-lockup {
       display: inline-flex;
       align-items: center;
@@ -110,16 +110,16 @@
     }
 
     .bathkit-header-logo {
-      height: 78px;
+      height: 108px;
       width: auto;
-      max-width: 280px;
+      max-width: 380px;
       object-fit: contain;
       display: block;
       background: #ffffff;
-      padding: 6px 12px;
-      border-radius: 10px;
+      padding: 8px 16px;
+      border-radius: 12px;
       border: 1px solid rgba(198, 156, 93, 0.45);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
     }
 
     .brand-meta {
@@ -286,7 +286,7 @@
       line-height: 1.7;
     }
 
-    /* Split Editorial Intro with Big Logo Showcase */
+    /* Split Editorial Intro with Animated Second Bathkit Logo Showcase */
     .hero {
       padding: 68px 0;
       background: radial-gradient(circle at 85% 20%, rgba(29, 95, 214, 0.14), transparent 48%), var(--surface);
@@ -309,7 +309,10 @@
       box-shadow: var(--shadow);
     }
 
+    /* Wave + Ripple + Slide Pre-load / Entrance Animation on Second Bathkit Logo */
     .hero-logo-stage {
+      position: relative;
+      overflow: hidden;
       background: #ffffff;
       border: 1px solid rgba(198, 156, 93, 0.45);
       border-radius: var(--radius);
@@ -318,16 +321,132 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 150px;
+      min-height: 154px;
+      cursor: pointer;
+    }
+
+    .hero-logo-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 18%,
+        rgba(38, 198, 218, 0.16) 38%,
+        rgba(29, 95, 214, 0.22) 50%,
+        rgba(255, 179, 0, 0.16) 62%,
+        transparent 82%
+      );
+      transform: translateX(-120%);
+      animation: logoWaveSweep 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-logo-stage::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid rgba(29, 95, 214, 0.55);
+      background: radial-gradient(circle, rgba(38, 198, 218, 0.22) 0%, rgba(29, 95, 214, 0) 72%);
+      transform: translate(-50%, -50%) scale(0.2);
+      opacity: 0;
+      animation: logoRipplePulse 1.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+      pointer-events: none;
+      z-index: 3;
     }
 
     .bathkit-hero-logo-big {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 390px;
       max-height: 145px;
       height: auto;
       object-fit: contain;
       display: block;
+      opacity: 0;
+      transform: translateX(-48px) scale(0.95);
+      animation: bathkitLogoSlideWave 1.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+    }
+
+    .hero-logo-stage.replay-anim::before {
+      animation: none;
+      void: attr(data-reset);
+      animation: logoWaveSweep 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero-logo-stage.replay-anim::after {
+      animation: none;
+      void: attr(data-reset);
+      animation: logoRipplePulse 1.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
+    }
+
+    .hero-logo-stage.replay-anim .bathkit-hero-logo-big {
+      animation: none;
+      void: attr(data-reset);
+      animation: bathkitLogoSlideWave 1.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+    }
+
+    @keyframes bathkitLogoSlideWave {
+      0% {
+        opacity: 0;
+        transform: translateX(-54px) translateY(6px) scale(0.94);
+      }
+      45% {
+        opacity: 1;
+        transform: translateX(8px) translateY(-4px) scale(1.02);
+      }
+      72% {
+        transform: translateX(-3px) translateY(3px) scale(0.99);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0) translateY(0) scale(1);
+      }
+    }
+
+    @keyframes logoWaveSweep {
+      0% {
+        transform: translateX(-125%) skewX(-14deg);
+        opacity: 0;
+      }
+      25% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(135%) skewX(-14deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes logoRipplePulse {
+      0% {
+        opacity: 0.85;
+        transform: translate(-50%, -50%) scale(0.2);
+      }
+      70% {
+        opacity: 0.45;
+        transform: translate(-50%, -50%) scale(4.2);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(5.6);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-logo-stage::before,
+      .hero-logo-stage::after,
+      .bathkit-hero-logo-big {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
     }
 
     .hero-aside h3 {
@@ -861,6 +980,33 @@
       border-bottom-color: #bdd6ff;
     }
 
+    .bathkit-map-box {
+      margin-top: 18px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .bathkit-map-frame {
+      width: 100%;
+      height: 260px;
+      border: 0;
+      display: block;
+    }
+
+    .bathkit-place-details {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .bathkit-place-details strong {
+      color: var(--ink);
+    }
+
     footer {
       background: #070a10;
       border-top: 2px solid var(--blue);
@@ -893,8 +1039,8 @@
       }
 
       .bathkit-header-logo {
-        height: 60px;
-        max-width: 210px;
+        height: 82px;
+        max-width: 280px;
       }
 
       .brand-grid {
@@ -922,7 +1068,7 @@
           onerror="this.style.display='none'; document.getElementById('headerLogoFallback').style.display='flex';"
         />
         <div id="headerLogoFallback" class="brand-meta" style="display:none;">
-          <span style="font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: #f4f6fa; line-height: 1;">bathkit</span>
+          <span style="font-family: var(--font-display); font-size: 2.3rem; font-weight: 700; color: #f4f6fa; line-height: 1;">bathkit</span>
           <span class="brand-sub">Unit of PARRY'S CARE</span>
         </div>
       </a>
@@ -1014,7 +1160,7 @@
         </div>
 
         <aside class="hero-aside" aria-label="bathkit Unit of PARRY'S CARE Showcase">
-          <div class="hero-logo-stage">
+          <div id="secondBathkitLogoStage" class="hero-logo-stage" title="Click to replay slide, ripple & wave animation">
             <img
               src="./BathkitLogo.png"
               alt="bathkit — Unit of PARRY'S CARE Official Logo"
@@ -1028,7 +1174,7 @@
             Official distributors and authorised service support for <strong>Roca</strong> and <strong>Parryware</strong> across West Bengal, alongside retail, renovation, and bulk project supply.
           </p>
           <p style="margin-bottom: 18px; font-size: 0.85rem; color: #d6dde9;">
-            202, Purbachal Main Rd, Haltu, Kolkata 700078 &middot; Open until 8:00 PM
+            202, Purbachal Main Rd, Haltu, Kolkata 700078 &middot; Mon–Fri 10 AM–8 PM, Sat–Sun 10 AM–8:30 PM
           </p>
           <a href="#visit" class="btn btn-sm">Showroom &amp; Directions</a>
         </aside>
@@ -1334,7 +1480,7 @@
               </li>
               <li>
                 <span class="info-label">4. Showroom Hours</span>
-                Open daily until 8:00 PM at 202, Purbachal Main Rd, Haltu, Kolkata 700078.
+                Mon–Fri 10 AM–8 PM, Sat–Sun 10 AM–8:30 PM at 202, Purbachal Main Rd, Haltu, Kolkata 700078.
               </li>
             </ul>
           </div>
@@ -1359,7 +1505,7 @@
             <a href="tel:03340011140" class="enquiry-number">033 4001 1140</a>
             <div class="hero-actions">
               <a href="tel:03340011140" class="btn">Call 033 4001 1140</a>
-              <a href="mailto:service@parryscare.com?subject=Bathkit%20Bulk%20Order%20Enquiry" class="btn btn-outline email-address" data-email-action="bulk">Email: service@parryscare.com</a>
+              <a href="mailto:service@parryscare.com?subject=Bathkit%20Bulk%20Order%20Enquiry" class="btn btn-outline email-address" data-email-action="bulk">Bathkit Email Contact</a>
             </div>
           </div>
 
@@ -1377,7 +1523,7 @@
                 rel="noopener noreferrer"
                 class="btn btn-wa btn-sm"
               >
-                Bathkit Project WhatsApp
+                Bathkit WhatsApp Contact
               </a>
             </div>
           </div>
@@ -1397,15 +1543,15 @@
         <div class="card">
           <h3>Join Our Team</h3>
           <p style="margin-bottom: 20px;">
-            Send your resume, contact details, and preferred role to <a href="mailto:service@parryscare.com?subject=Career%20Application%20%E2%80%94%20Bathkit%20%2F%20Parry's%20Care" class="link-inline email-address" data-email-action="career">Email: service@parryscare.com</a> to connect with our team.
+            Send your resume, contact details, and preferred role to <a href="mailto:service@parryscare.com?subject=Career%20Application%20%E2%80%94%20Bathkit%20%2F%20Parry's%20Care" class="link-inline email-address" data-email-action="career">Bathkit Email Contact</a> to connect with our team.
           </p>
           <div class="hero-actions">
             <a
               href="mailto:service@parryscare.com?subject=Career%20Application%20%E2%80%94%20Bathkit%20%2F%20Parry's%20Care&body=Hello%20Parry's%20Care%20Team%2C%0A%0AI%20would%20like%20to%20apply%20for%20a%20career%20opportunity.%0A%0AName%3A%20%0APhone%3A%20%0APreferred%20Role%3A%20"
-              class="btn email-address"
+              class="btn"
               data-email-action="career"
             >
-              Email: service@parryscare.com
+              Bathkit Email Contact
             </a>
           </div>
         </div>
@@ -1418,21 +1564,21 @@
         <span class="eyebrow">Verified Feedback</span>
         <h2 class="section-title">Customer Ratings &amp; Reviews</h2>
         <p class="section-sub">
-          Rated <strong id="liveRatingValue">4.9</strong> / 5 across <strong id="liveReviewCount">213</strong> reviews for Bathkit (A unit of Parry's Care):
+          Rated <strong id="liveRatingValue">4.9</strong> / 5 across <strong id="liveReviewCount">214</strong> reviews for Bathkit (A unit of Parry's Care):
           <a
-            href="https://www.google.com/search?q=Bathkit+Kalikapur"
+            href="https://www.google.com/maps/search/?api=1&query=Bathkit"
             target="_blank"
             rel="noopener noreferrer"
             class="link-inline"
           >
-            Search Bathkit Kalikapur on Google
+            Bathkit on Google
           </a>
         </p>
 
         <div class="review-meta-bar">
           <div>
             <strong>Dynamic Google Rating Sync:</strong>
-            <span id="reviewSyncStatus">Showing 4.9 ★ · 213 reviews (Auto-updates from configured Google feed or saved update)</span>
+            <span id="reviewSyncStatus">Showing 4.9 ★ · 214 reviews (Auto-updates from configured Google feed or saved update)</span>
           </div>
           <div class="hero-actions">
             <button type="button" id="refreshReviewsBtn" class="btn btn-sm btn-outline">Sync Now</button>
@@ -1453,7 +1599,7 @@
               </div>
               <div class="field">
                 <label for="reviewCountInput">Total Google Reviews</label>
-                <input type="number" id="reviewCountInput" min="0" step="1" value="213" required />
+                <input type="number" id="reviewCountInput" min="0" step="1" value="214" required />
               </div>
               <div class="field">
                 <label for="reviewFeedUrlInput">Optional JSON Feed URL</label>
@@ -1462,7 +1608,7 @@
             </div>
             <div class="hero-actions">
               <button type="submit" class="btn btn-sm">Save &amp; Apply Rating</button>
-              <button type="button" id="resetRatingBtn" class="btn btn-sm btn-outline">Reset Default (4.9 · 213)</button>
+              <button type="button" id="resetRatingBtn" class="btn btn-sm btn-outline">Reset Default (4.9 · 214)</button>
             </div>
           </form>
         </div>
@@ -1494,7 +1640,7 @@
         <span class="eyebrow">Location &amp; Contact</span>
         <h2 class="section-title">Visit Our Showroom</h2>
         <p class="section-sub">
-          Please feel free to visit our showroom in Haltu, Kolkata, or reach out via email, phone, or WhatsApp.
+          Please feel free to visit our showroom in Haltu, Kolkata, or reach out via email, phone, Google, or WhatsApp.
         </p>
 
         <div class="grid-2">
@@ -1506,7 +1652,7 @@
               </li>
               <li>
                 <span class="info-label">Email</span>
-                <a href="mailto:service@parryscare.com" class="link-inline email-address" data-email-action="visit">Email: service@parryscare.com</a>
+                <a href="mailto:service@parryscare.com" class="link-inline" data-email-action="visit">Bathkit Email Contact</a> (<span class="email-address">service@parryscare.com</span>)
               </li>
               <li>
                 <span class="info-label">Call Number (Calls Only · Bulk Order &amp; Showroom)</span>
@@ -1515,6 +1661,17 @@
               <li>
                 <span class="info-label">Project Enquiry Number</span>
                 <a href="tel:8697931751" class="link-inline">8697931751</a>
+              </li>
+              <li>
+                <span class="info-label">Google Listing</span>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Bathkit"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-inline"
+                >
+                  Bathkit on Google
+                </a>
               </li>
               <li>
                 <span class="info-label">WhatsApp</span>
@@ -1529,30 +1686,30 @@
               </li>
               <li>
                 <span class="info-label">Rating &amp; Reviews</span>
-                <span id="visitRatingSummary">4.9 &#9733; · 213 reviews</span>
+                <span id="visitRatingSummary">4.9 &#9733; &middot; 214 reviews</span>
               </li>
               <li>
                 <span class="info-label">Hours</span>
-                Open · Closes 8:00 PM
+                Mon–Fri: 10 AM – 8 PM · Sat–Sun: 10 AM – 8:30 PM
               </li>
             </ul>
           </div>
 
           <div class="card">
-            <h3>Store Listing &amp; Quick Contact</h3>
-            <p style="margin-bottom: 22px;">
-              Bathkit (A unit of Parry's Care) is located at 202, Purbachal Main Rd, Sukhpally, Haltu, Kolkata, West Bengal 700078, India. Open until 8:00 PM for retail, bulk order supply, project supply, renovation queries, career enquiries, and Roca &amp; Parryware support.
+            <h3>Bathkit on Google Maps</h3>
+            <p style="margin-bottom: 14px;">
+              Search for <strong>Bathkit</strong> on Google Maps to view showroom location details, opening hours, contact numbers, and directions.
             </p>
             <div class="hero-actions">
               <a
                 class="btn"
                 target="_blank"
                 rel="noopener noreferrer"
-                href="https://www.google.com/search?q=Bathkit+Kalikapur"
+                href="https://www.google.com/maps/search/?api=1&query=Bathkit"
               >
-                Search Bathkit Kalikapur on Google
+                Bathkit on Google
               </a>
-              <a href="mailto:service@parryscare.com" class="btn btn-outline email-address" data-email-action="visit">Email: service@parryscare.com</a>
+              <a href="mailto:service@parryscare.com" class="btn btn-outline" data-email-action="visit">Bathkit Email Contact</a>
               <a
                 class="btn btn-wa"
                 target="_blank"
@@ -1561,6 +1718,22 @@
               >
                 Bathkit WhatsApp Contact
               </a>
+            </div>
+
+            <div class="bathkit-map-box" role="region" aria-label="Google Map search for Bathkit">
+              <iframe
+                id="bathkitGoogleMapFrame"
+                class="bathkit-map-frame"
+                title="Google Map Search: Bathkit"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=Bathkit&amp;hl=en&amp;z=15&amp;output=embed"
+              ></iframe>
+              <div class="bathkit-place-details">
+                <div><strong>Bathkit A unit of Parryscare Kalikapur Branch</strong> · 4.9/5 (214 reviews)</div>
+                <div>202, Purbachal Main Rd, Sukhpally, Haltu, Kolkata, West Bengal 700078</div>
+                <div>Mon–Fri: 10 AM – 8 PM · Sat–Sun: 10 AM – 8:30 PM · Phone: <a href="tel:03340011140" class="link-inline">033 4001 1140</a> · Email: <a href="mailto:service@parryscare.com" class="link-inline email-address" data-email-action="visit">service@parryscare.com</a></div>
+              </div>
             </div>
           </div>
         </div>
@@ -1573,7 +1746,9 @@
       <div>&copy; <span id="year"></span> Bathkit (A Unit of Parry's Care). All rights reserved.</div>
       <div>
         202, Purbachal Main Rd, Haltu, Kolkata 700078 &middot;
-        <a href="mailto:service@parryscare.com" class="link-inline email-address" data-email-action="footer">Email: service@parryscare.com</a> &middot;
+        <a href="mailto:service@parryscare.com" class="link-inline" data-email-action="footer">Bathkit Email Contact</a> &middot;
+        <a href="https://www.google.com/maps/search/?api=1&query=Bathkit" target="_blank" rel="noopener noreferrer" class="link-inline">Bathkit on Google</a> &middot;
+        <a href="https://wa.me/918697931751?text=Hello%20Bathkit%2C%20I%20would%20like%20to%20connect%20with%20your%20showroom." target="_blank" rel="noopener noreferrer" class="link-inline">Bathkit WhatsApp Contact</a> &middot;
         <a href="tel:03340011140" class="link-inline">033 4001 1140</a>
       </div>
     </div>
@@ -1581,6 +1756,18 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Replay wave + ripple + slide animation on second Bathkit logo when clicked
+    (function initSecondBathkitLogoAnimation() {
+      const stage = document.getElementById("secondBathkitLogoStage");
+      if (!stage) return;
+      stage.addEventListener("click", () => {
+        stage.classList.remove("replay-anim");
+        stage.setAttribute("data-reset", String(Date.now()));
+        void stage.offsetWidth;
+        stage.classList.add("replay-anim");
+      });
+    })();
 
     // Ensure top banner video stays muted and starts playing automatically without sound
     (function initSilentAutoplayBanner() {
@@ -1607,17 +1794,17 @@
       });
     })();
 
-    // Google Store Search Helper (Bathkit Kalikapur)
+    // Google Store Search Helper ("Bathkit")
     function getBathkitGoogleSearchUrl(queryText) {
-      const q = (queryText || "Bathkit Kalikapur").trim();
-      return `https://www.google.com/search?q=${encodeURIComponent(q)}`;
+      const q = (queryText || "Bathkit").trim();
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
     }
 
     // Dynamic Google Reviews Rating & Count Updater
     const REVIEW_STORAGE_KEY = "bathkit_google_reviews_v1";
     const defaultGoogleReviewData = {
       rating: 4.9,
-      reviewCount: 213,
+      reviewCount: 214,
       feedUrl: window.BATHKIT_GOOGLE_REVIEWS_URL || "",
       updatedAt: null
     };
@@ -1629,7 +1816,7 @@
         const parsed = JSON.parse(raw);
         return {
           rating: typeof parsed.rating === "number" ? parsed.rating : Number(parsed.rating) || 4.9,
-          reviewCount: typeof parsed.reviewCount === "number" ? parsed.reviewCount : Number(parsed.reviewCount) || 213,
+          reviewCount: typeof parsed.reviewCount === "number" ? parsed.reviewCount : Number(parsed.reviewCount) || 214,
           feedUrl: parsed.feedUrl || window.BATHKIT_GOOGLE_REVIEWS_URL || "",
           updatedAt: parsed.updatedAt || null
         };
@@ -1730,7 +1917,7 @@
 
       googleReviewData = {
         rating: Number.isNaN(rating) ? 4.9 : rating,
-        reviewCount: Number.isNaN(reviewCount) ? 213 : reviewCount,
+        reviewCount: Number.isNaN(reviewCount) ? 214 : reviewCount,
         feedUrl,
         updatedAt: new Date().toISOString()
       };
