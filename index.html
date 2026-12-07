@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blue Theme Page with Slide-In Gallery</title>
+  <title>Bathkit — Sanitaryware &amp; Bath Fittings | Parry's Care, Kolkata</title>
   <style>
     :root {
-      --sky-bg: #e0f2fe;
-      --blue-tint: #bae6fd;
-      --blue-card: #f0f9ff;
-      --blue-border: #7dd3fc;
-      --blue-primary: #0284c7;
-      --blue-dark: #0c4a6e;
-      --btn-dark-blue: #0f3d73;
-      --btn-dark-hover: #08274b;
-      --text-dark: #082f49;
-      --text-muted: #1e4e6e;
+      --bg-light-blue: #e0f2fe;     /* Primary light blue page background */
+      --bg-soft-blue: #f0f9ff;      /* Soft ice-blue surface for cards & hero */
+      --bg-tint-blue: #bae6fd;      /* Header & footer blue tint */
+      --border-blue: #7dd3fc;       /* Crisp sky-blue border */
+      --text-navy: #082f49;         /* Deep navy body text */
+      --text-slate-blue: #0f4c75;   /* Secondary blue text */
+      --accent-blue: #0284c7;       /* Highlight blue */
+      --btn-dark-blue: #0c2d57;     /* Rich dark blue buttons */
+      --btn-dark-hover: #061b36;    /* Deeper navy on button hover */
+      --white: #ffffff;
     }
 
     * {
@@ -30,25 +30,25 @@
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--sky-bg);
-      color: var(--text-dark);
+      background-color: var(--bg-light-blue);
+      color: var(--text-navy);
       line-height: 1.6;
-      overflow-x: hidden; /* Prevents horizontal scrollbar during slide animations */
+      overflow-x: hidden;
     }
 
-    /* Navigation */
+    /* Header / Navbar */
     header {
-      background-color: var(--blue-tint);
-      border-bottom: 1px solid var(--blue-border);
+      background-color: var(--bg-tint-blue);
+      border-bottom: 1px solid var(--border-blue);
       position: sticky;
       top: 0;
       z-index: 100;
     }
 
-    .nav-inner {
-      max-width: 1040px;
+    .nav-container {
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 1rem 1.5rem;
+      padding: 0.9rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -56,87 +56,131 @@
       flex-wrap: wrap;
     }
 
-    .brand {
-      font-weight: 700;
-      font-size: 1.2rem;
-      color: var(--blue-dark);
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--btn-dark-blue);
       text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-slate-blue);
+      font-weight: 600;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
     }
 
     nav a {
-      color: var(--blue-dark);
+      color: var(--text-navy);
       text-decoration: none;
-      margin-left: 1.25rem;
-      font-weight: 500;
+      font-weight: 600;
+      font-size: 0.95rem;
     }
 
     nav a:hover {
-      color: var(--blue-primary);
+      color: var(--accent-blue);
     }
 
-    /* Main Container */
+    /* Buttons - Dark Blue */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--btn-dark-blue);
+      color: var(--white);
+      border: 1px solid var(--btn-dark-blue);
+      border-radius: 8px;
+      padding: 0.72rem 1.35rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .btn:hover {
+      background-color: var(--btn-dark-hover);
+      border-color: var(--btn-dark-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(12, 45, 87, 0.22);
+    }
+
+    .btn-sm {
+      padding: 0.48rem 0.9rem;
+      font-size: 0.85rem;
+    }
+
+    .btn-secondary {
+      background-color: #164278;
+      border-color: #164278;
+    }
+
+    /* Main Content */
     main {
-      max-width: 1040px;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 2rem 1.5rem 4rem;
     }
 
     /* Hero Section */
     .hero {
-      background-color: var(--blue-card);
-      border: 1px solid var(--blue-border);
-      border-radius: 14px;
+      background: linear-gradient(135deg, var(--bg-soft-blue) 0%, #ccebff 100%);
+      border: 1px solid var(--border-blue);
+      border-radius: 16px;
       padding: 3rem 2rem;
-      text-align: center;
       margin-bottom: 3.5rem;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: var(--bg-tint-blue);
+      color: var(--btn-dark-blue);
+      border: 1px solid var(--border-blue);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
     }
 
     .hero h1 {
-      font-size: clamp(1.8rem, 4vw, 2.75rem);
-      color: var(--blue-dark);
-      margin-bottom: 0.75rem;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      color: var(--btn-dark-blue);
+      line-height: 1.2;
+      margin-bottom: 0.9rem;
     }
 
     .hero p {
-      max-width: 620px;
+      max-width: 660px;
       margin: 0 auto 1.75rem;
-      color: var(--text-muted);
+      color: var(--text-slate-blue);
+      font-size: 1.02rem;
     }
 
-    .actions {
+    .hero-actions {
       display: flex;
       justify-content: center;
-      gap: 0.85rem;
+      gap: 0.9rem;
       flex-wrap: wrap;
     }
 
-    /* Dark Blue Buttons */
-    .btn {
-      display: inline-block;
-      background-color: var(--btn-dark-blue);
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      padding: 0.75rem 1.4rem;
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background-color 0.25s ease, transform 0.2s ease;
-    }
-
-    .btn:hover {
-      background-color: var(--btn-dark-hover);
-      transform: translateY(-2px);
-    }
-
-    .btn-outline {
-      background-color: #164e87;
-    }
-
-    /* Gallery Section */
+    /* Picture Showcase Section with Slide-In Animation */
     .gallery-section {
       padding-top: 1rem;
+      margin-bottom: 3.5rem;
     }
 
     .section-header {
@@ -145,79 +189,118 @@
 
     .section-header h2 {
       font-size: 1.85rem;
-      color: var(--blue-dark);
+      color: var(--btn-dark-blue);
       margin-bottom: 0.35rem;
     }
 
     .section-header p {
-      color: var(--text-muted);
+      color: var(--text-slate-blue);
     }
 
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 1.5rem;
     }
 
-    .photo-card {
-      background-color: var(--blue-card);
-      border: 1px solid var(--blue-border);
-      border-radius: 12px;
+    /* Slide states */
+    .slide-card {
+      background-color: var(--bg-soft-blue);
+      border: 1px solid var(--border-blue);
+      border-radius: 14px;
       overflow: hidden;
       opacity: 0;
-      transform: translateX(-60px);
-      transition: opacity 0.7s ease-out, transform 0.7s ease-out, box-shadow 0.25s ease;
+      transform: translateX(-70px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s ease;
+      will-change: opacity, transform;
     }
 
-    .photo-card:nth-child(even) {
-      transform: translateX(60px); /* Alternate slide direction for even cards */
+    .slide-card:nth-child(even) {
+      transform: translateX(70px);
     }
 
-    .photo-card.is-visible {
+    .slide-card.is-visible {
       opacity: 1;
       transform: translateX(0);
     }
 
-    .photo-card img {
+    .slide-card:hover {
+      box-shadow: 0 10px 24px rgba(12, 45, 87, 0.12);
+    }
+
+    .slide-card img {
       display: block;
       width: 100%;
-      height: 210px;
+      height: 215px;
       object-fit: cover;
+      background-color: var(--bg-tint-blue);
     }
 
-    .photo-caption {
-      padding: 1rem;
-      display: flex;
-      justify-content: space-between;
+    .card-body {
+      padding: 1.15rem;
+    }
+
+    .card-body h3 {
+      font-size: 1.15rem;
+      color: var(--btn-dark-blue);
+      margin-bottom: 0.35rem;
+    }
+
+    .card-body p {
+      font-size: 0.92rem;
+      color: var(--text-slate-blue);
+      margin-bottom: 1rem;
+    }
+
+    /* Visit / Showroom Info Box */
+    .visit-box {
+      background-color: var(--bg-soft-blue);
+      border: 1px solid var(--border-blue);
+      border-radius: 16px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
       align-items: center;
-      gap: 0.75rem;
     }
 
-    .photo-caption span {
-      font-weight: 600;
-      color: var(--blue-dark);
+    .visit-box h2 {
+      font-size: 1.55rem;
+      color: var(--btn-dark-blue);
+      margin-bottom: 0.5rem;
     }
 
-    .btn-sm {
-      padding: 0.45rem 0.85rem;
-      font-size: 0.85rem;
+    .visit-box p {
+      color: var(--text-slate-blue);
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .visit-actions {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      justify-content: flex-start;
     }
 
     /* Footer */
     footer {
-      background-color: var(--blue-tint);
-      border-top: 1px solid var(--blue-border);
+      background-color: var(--bg-tint-blue);
+      border-top: 1px solid var(--border-blue);
       text-align: center;
       padding: 1.5rem;
-      color: var(--blue-dark);
+      color: var(--btn-dark-blue);
       font-size: 0.9rem;
+      font-weight: 500;
     }
 
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
       }
-      .photo-card {
+      .slide-card {
         opacity: 1;
         transform: none;
         transition: none;
@@ -230,81 +313,110 @@
 </head>
 <body>
   <header>
-    <div class="nav-inner">
-      <a href="#" class="brand">BlueWave</a>
+    <div class="nav-container">
+      <div class="brand-group">
+        <a href="#top" class="brand-name">BATHKIT</a>
+        <span class="brand-sub">A Unit of Parry's Care • Kolkata</span>
+      </div>
       <nav>
         <a href="#top">Home</a>
-        <a href="#gallery">Pictures</a>
+        <a href="#pictures">Pictures</a>
+        <a href="#visit">Visit Us</a>
+        <a href="#visit" class="btn btn-sm">Enquire Now</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
-      <h1>Fresh Light Blue Theme</h1>
+      <span class="hero-badge">Purbachal Main Road, Haltu, Kolkata</span>
+      <h1>Modern Sanitaryware &amp; Bath Fittings</h1>
       <p>
-        Built with soft blue tones, high-contrast dark blue buttons, and pictures that slide into place when you scroll down to the gallery.
+        Explore curated bathroom fixtures, faucets, basins, and shower solutions designed for everyday comfort—styled in a refreshing blue theme with dark blue action controls.
       </p>
-      <div class="actions">
-        <a href="#gallery" class="btn">Scroll to Pictures</a>
-        <button type="button" class="btn btn-outline" id="replayBtn">Replay Slide Animation</button>
+      <div class="hero-actions">
+        <a href="#pictures" class="btn">View Picture Gallery</a>
+        <button type="button" class="btn btn-secondary" id="replaySlideBtn">Replay Slide Animation</button>
       </div>
     </section>
 
-    <section id="gallery" class="gallery-section">
+    <section id="pictures" class="gallery-section">
       <div class="section-header">
-        <h2>Picture Showcase</h2>
-        <p>Scroll into this section to watch the images slide in smoothly.</p>
+        <h2>Picture Gallery</h2>
+        <p>Scroll into this section to see the pictures slide smoothly into view.</p>
       </div>
 
       <div class="gallery-grid">
-        <figure class="photo-card">
+        <article class="slide-card">
           <img
-            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80"
-            alt="Clear blue ocean waves on a sandy shore"
+            src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80"
+            alt="Modern wash basin and wall mirror setup in a bright bathroom"
           />
-          <figcaption class="photo-caption">
-            <span>Coastal Waves</span>
-            <a href="#top" class="btn btn-sm">Top</a>
-          </figcaption>
-        </figure>
+          <div class="card-body">
+            <h3>Wash Basins &amp; Vanities</h3>
+            <p>Clean counter-top and wall-hung basin designs suited for compact and spacious layouts.</p>
+            <a href="#visit" class="btn btn-sm">Request Details</a>
+          </div>
+        </article>
 
-        <figure class="photo-card">
+        <article class="slide-card">
           <img
-            src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80"
-            alt="Blue mountain peaks under a clear sky"
+            src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=800&q=80"
+            alt="Chrome bath fittings and modern bathroom interior"
           />
-          <figcaption class="photo-caption">
-            <span>Mountain Ridges</span>
-            <a href="#top" class="btn btn-sm">Top</a>
-          </figcaption>
-        </figure>
+          <div class="card-body">
+            <h3>Faucets &amp; Bath Fittings</h3>
+            <p>Durable mixers, spouts, and taps engineered for smooth water flow and long-term use.</p>
+            <a href="#visit" class="btn btn-sm">Request Details</a>
+          </div>
+        </article>
 
-        <figure class="photo-card">
+        <article class="slide-card">
           <img
-            src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80"
-            alt="Misty valley landscape with cool blue tones"
+            src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=800&q=80"
+            alt="Contemporary shower enclosure and sanitaryware styling"
           />
-          <figcaption class="photo-caption">
-            <span>Misty Valley</span>
-            <a href="#top" class="btn btn-sm">Top</a>
-          </figcaption>
-        </figure>
+          <div class="card-body">
+            <h3>Showers &amp; Sanitaryware</h3>
+            <p>Complete bathroom fitting combinations to refresh renovations or new home builds.</p>
+            <a href="#visit" class="btn btn-sm">Request Details</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="visit" class="visit-box">
+      <div>
+        <h2>Visit Bathkit Showroom</h2>
+        <p><strong>Location:</strong> Purbachal Main Road, Haltu, Kolkata – 700078</p>
+        <p><strong>Timings:</strong> Monday – Sunday, 10:00 AM – 8:00 PM</p>
+      </div>
+      <div class="visit-actions">
+        <a
+          href="https://wa.me/?text=Hello%20Bathkit%2C%20I%20would%20like%20details%20on%20sanitaryware%20and%20bath%20fittings."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn"
+        >
+          Chat on WhatsApp
+        </a>
+        <a href="#top" class="btn btn-secondary">Back to Top</a>
       </div>
     </section>
   </main>
 
   <footer>
-    Blue theme starter template • Ready for your custom content.
+    Bathkit (A Unit of Parry's Care) • Purbachal Main Road, Haltu, Kolkata
   </footer>
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      const cards = document.querySelectorAll(".photo-card");
-      const replayBtn = document.getElementById("replayBtn");
+      const slideCards = document.querySelectorAll(".slide-card");
+      const replayBtn = document.getElementById("replaySlideBtn");
 
-      cards.forEach((card, idx) => {
-        card.style.transitionDelay = `${idx * 120}ms`;
+      // Stagger each card slightly so they slide in smoothly one after another
+      slideCards.forEach((card, index) => {
+        card.style.transitionDelay = `${index * 130}ms`;
       });
 
       const observer = new IntersectionObserver(
@@ -316,20 +428,23 @@
           });
         },
         {
-          threshold: 0.2,
-          rootMargin: "0px 0px -40px 0px"
+          threshold: 0.18,
+          rootMargin: "0px 0px -30px 0px"
         }
       );
 
-      cards.forEach((card) => observer.observe(card));
+      slideCards.forEach((card) => observer.observe(card));
 
+      // Button to reset and replay the slide-in animation when scrolling to #pictures
       replayBtn.addEventListener("click", () => {
-        cards.forEach((card) => card.classList.remove("is-visible"));
-        document.getElementById("gallery").scrollIntoView({ behavior: "smooth" });
+        slideCards.forEach((card) => card.classList.remove("is-visible"));
+        const targetSection = document.getElementById("pictures");
+        targetSection.scrollIntoView({ behavior: "smooth" });
+
         setTimeout(() => {
-          cards.forEach((card) => {
+          slideCards.forEach((card) => {
             const rect = card.getBoundingClientRect();
-            if (rect.top < window.innerHeight) {
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
               card.classList.add("is-visible");
             }
           });
